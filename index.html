@@ -1,835 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harris Tosuk</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%236366f1'/><text x='16' y='22' font-family='Arial Black,Arial' font-weight='900' font-size='19' fill='white' text-anchor='middle'>H</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:         #0f1117;
-      --surface:    #161b27;
-      --border:     #1e2535;
-      --accent:     #6366f1;
-      --accent-dim: rgba(99,102,241,0.12);
-      --text:       #e2e8f0;
-      --muted:      #64748b;
-      --faint:      #334155;
-      --head:       'Space Grotesk', sans-serif;
-      --body:       'Inter', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--body);
-      font-size: 15px;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a { text-decoration: none; color: inherit; }
-    ::selection { background: rgba(99,102,241,0.25); }
-
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 3px; }
-
-    /* ── LAYOUT ─────────────────────────────────────── */
-    .wrapper {
-      display: flex;
-      min-height: 100vh;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 48px;
-      gap: 80px;
-    }
-
-    /* LEFT — fixed panel */
-    .left {
-      width: 340px;
-      flex-shrink: 0;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 80px 0;
-    }
-
-    /* RIGHT — scrollable content */
-    .right {
-      flex: 1;
-      padding: 80px 0 120px;
-      min-width: 0;
-    }
-
-    /* ── LEFT PANEL ─────────────────────────────────── */
-    .left-top {}
-
-    .name {
-      font-family: var(--head);
-      font-size: 42px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-
-    .name .highlight { color: var(--accent); }
-
-    .title {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.01em;
-      margin-bottom: 16px;
-    }
-
-    .tagline {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-      max-width: 280px;
-    }
-
-    /* Nav */
-    .nav {
-      margin-top: 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 6px 0;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .nav-line {
-      height: 1px;
-      width: 28px;
-      background: var(--faint);
-      transition: all 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    .nav-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .nav-item:hover .nav-line,
-    .nav-item.active .nav-line {
-      width: 52px;
-      background: var(--accent);
-    }
-
-    .nav-item:hover .nav-label,
-    .nav-item.active .nav-label {
-      color: var(--text);
-    }
-
-    /* Social icons */
-    .socials {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-top: 40px;
-      flex-wrap: wrap;
-    }
-
-    .social-divider {
-      width: 1px;
-      height: 16px;
-      background: var(--faint);
-    }
-
-    .social-email {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s;
-      letter-spacing: 0.01em;
-    }
-
-    .social-email:hover { color: var(--accent); }
-
-    .social-link {
-      color: var(--muted);
-      transition: color 0.2s, transform 0.2s;
-      display: flex;
-    }
-
-    .social-link:hover {
-      color: var(--text);
-      transform: translateY(-2px);
-    }
-
-    .social-link svg { width: 20px; height: 20px; }
-
-    /* ── RIGHT PANEL ────────────────────────────────── */
-    section {
-      margin-bottom: 96px;
-      scroll-margin-top: 80px;
-    }
-
-    section:last-child { margin-bottom: 0; }
-
-    .section-head {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .section-head::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ── ABOUT ──────────────────────────────────────── */
-    .about-text {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 16px;
-      max-width: 560px;
-    }
-
-    .about-text strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .about-text a {
-      color: var(--accent);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-
-    .about-text a:hover { border-color: var(--accent); }
-
-    /* ── EXPERIENCE / CASE STUDY ────────────────────── */
-    .card {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 20px;
-      padding: 20px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      transition: all 0.2s;
-      margin-bottom: 4px;
-      cursor: default;
-    }
-
-    .card:hover {
-      background: var(--surface);
-      border-color: var(--border);
-    }
-
-    .card:hover .card-title { color: var(--accent); }
-
-    .card-date {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--faint);
-      padding-top: 3px;
-      line-height: 1.4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .card-title {
-      font-family: var(--head);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-      transition: color 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-title svg {
-      width: 14px; height: 14px;
-      opacity: 0;
-      transition: opacity 0.2s, transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .card:hover .card-title svg {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-
-    .card-sub {
-      font-size: 13px;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-
-    .card-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      border: 1px solid rgba(99,102,241,0.2);
-    }
-
-    /* ── FEATURES LIST (inside case study) ─────────── */
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 24px;
-      margin-top: 12px;
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .feature-item::before {
-      content: '▸';
-      color: var(--accent);
-      font-size: 10px;
-      margin-top: 4px;
-      flex-shrink: 0;
-    }
-
-    /* ── EDUCATION CARDS ────────────────────────────── */
-    .edu-card {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 20px;
-      padding: 20px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      transition: all 0.2s;
-      margin-bottom: 4px;
-    }
-
-    .edu-card:hover {
-      background: var(--surface);
-      border-color: var(--border);
-    }
-
-    .edu-year {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--faint);
-      padding-top: 3px;
-    }
-
-    .edu-degree {
-      font-family: var(--head);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .edu-school {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .edu-detail {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* ── BADGE ──────────────────────────────────────── */
-    .badge-available {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      background: rgba(16,185,129,0.10);
-      border: 1px solid rgba(16,185,129,0.25);
-      margin-top: 12px;
-      margin-bottom: 16px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      flex-shrink: 0;
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.4; }
-    }
-
-    .badge-text {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #10b981;
-    }
-
-    /* ── CERT ICONS ─────────────────────────────────── */
-    .cert-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow:
-        0 6px 16px rgba(0,0,0,0.45),
-        0 2px 4px rgba(0,0,0,0.3),
-        inset 0 1px 0 rgba(255,255,255,0.12);
-    }
-
-    .cert-icon svg {
-      width: 44px;
-      height: 44px;
-      display: block;
-    }
-
-    /* ── FOOTER ─────────────────────────────────────── */
-    .footer-note {
-      font-size: 13px;
-      color: var(--faint);
-      line-height: 1.7;
-      max-width: 500px;
-    }
-
-    .footer-note a {
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .footer-note a:hover { color: var(--text); }
-
-    /* ── CUSTOM CURSOR ──────────────────────────────── */
-    @media (hover: hover) and (pointer: fine) {
-      * { cursor: none !important; }
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      #cursor-dot, #cursor-ring { display: none !important; }
-    }
-
-    #cursor-dot {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.18s ease, height 0.18s ease;
-    }
-
-    #cursor-ring {
-      position: fixed;
-      width: 36px;
-      height: 36px;
-      border: 1.5px solid var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: width 0.28s ease, height 0.28s ease, opacity 0.2s;
-      opacity: 0.5;
-    }
-
-    #cursor-dot.hovering { width: 5px; height: 5px; }
-    #cursor-ring.hovering { width: 58px; height: 58px; opacity: 0.85; }
-
-    /* ── MOBILE ─────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .wrapper {
-        flex-direction: column;
-        padding: 0 24px;
-        gap: 0;
-      }
-
-      .left {
-        position: static;
-        width: 100%;
-        height: auto;
-        padding: 56px 0 40px;
-      }
-
-      .nav { display: none; }
-
-      .right {
-        padding: 0 0 80px;
-      }
-
-      .skills-grid { grid-template-columns: 1fr; }
-      .feature-list { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .wrapper { padding: 0 20px; }
-      .card, .edu-card { grid-template-columns: 1fr; gap: 6px; }
-      .card-date, .edu-year { font-size: 10px; }
-    }
-  </style>
+<meta charset="utf-8">
+<title>Harris Tosuk</title>
+<meta name="description" content="Harris Tosuk is a digital marketing student and data analyst, available for a summer internship in July and August 2027.">
+<meta property="og:title" content="Harris Tosuk">
+<meta property="og:description" content="Harris Tosuk is a digital marketing student and data analyst, available for a summer internship in July and August 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harristosuk1.github.io/">
+<meta name="theme-color" content="#0f2242">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2242'/%3E%3Cpath d='M10 8v16M22 8v16M10 16h12' stroke='%23ffe9b8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--clay:#f2b632;--plum:#0b1a33;--butter:#ffe9b8;--pink:#a9c8ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#0f2242;color:var(--butter);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h2{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit;min-height:44px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
+<body class="home">
 
-<div class="wrapper">
+<style>
+#top{position:relative;flex:none;height:clamp(230px,36svh,330px);display:flex;flex-direction:column;overflow:hidden;background:#16305c}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#top>*:not(canvas){position:relative}
+#name{flex:1;display:grid;place-items:center;text-align:center;font-size:clamp(48px,11vw,150px);color:var(--butter);padding:0 4vw}
+.gl #name,.gl #top nav a{color:transparent}
+.home #top{height:100svh;min-height:500px}
+.home main,.home>footer{display:none}
+#top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2vw;padding:0 16px 20px;font-size:clamp(13px,2.2vw,26px)}
+.home #top nav{padding-bottom:clamp(24px,6vh,60px)}
+#top nav a{font-family:"Dela Gothic One",Impact,sans-serif;line-height:44px;text-decoration:none;color:var(--plum);white-space:nowrap;}
+#top nav a:hover{text-decoration:none}#top nav a:focus-visible{outline:2px solid var(--butter);outline-offset:-4px;border-radius:10px}
+@media(max-width:640px){#top nav{font-size:3.7vw;gap:0 3vw}}
+#top nav{padding-bottom:26px}
+</style>
+<header id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <h1 id="name">Harris Tosuk</h1>
+  <nav aria-label="Main"><a href="#about">about</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#certifications">certifications</a><a href="#education">education</a><a href="#contact">contact</a></nav>
+</header>
 
-  <!-- ══════════════════════════════════════════
-       LEFT PANEL
-  ═══════════════════════════════════════════ -->
-  <aside class="left">
-
-    <div class="left-top">
-      <h1 class="name">Chavapol (<span class="highlight">Harris</span>) Tosuk</h1>
-      <p class="title">Digital Marketing Student &amp; Data Analyst</p>
-
-      <div class="badge-available">
-        <span class="badge-dot"></span>
-        <span class="badge-text">Available for internships</span>
-      </div>
-
-      <p class="tagline">Turning data into marketing decisions — with a global perspective.</p>
-
-      <nav class="nav">
-        <a href="#about" class="nav-item active" data-section="about">
-          <span class="nav-line"></span>
-          <span class="nav-label">About</span>
-        </a>
-        <a href="#experience" class="nav-item" data-section="experience">
-          <span class="nav-line"></span>
-          <span class="nav-label">Experience</span>
-        </a>
-        <a href="#projects" class="nav-item" data-section="projects">
-          <span class="nav-line"></span>
-          <span class="nav-label">Projects</span>
-        </a>
-        <a href="#certifications" class="nav-item" data-section="certifications">
-          <span class="nav-line"></span>
-          <span class="nav-label">Certifications</span>
-        </a>
-        <a href="#education" class="nav-item" data-section="education">
-          <span class="nav-line"></span>
-          <span class="nav-label">Education</span>
-        </a>
-      </nav>
-    </div>
-
-    <div class="socials">
-      <a href="https://github.com/harristosuk" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-        </svg>
-      </a>
-      <a href="https://www.linkedin.com/in/chavapol-harris-tosuk/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-        </svg>
-      </a>
-      <a href="https://www.instagram.com/ritzcvp/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-      <div class="social-divider"></div>
-      <a href="mailto:harris.tosuk@gmail.com" class="social-email">harris.tosuk@gmail.com</a>
-    </div>
-
-  </aside>
-
-  <!-- ══════════════════════════════════════════
-       RIGHT PANEL
-  ═══════════════════════════════════════════ -->
-  <main class="right">
-
-    <!-- ABOUT -->
-    <section id="about">
-      <p class="about-text">
-        I'm a business student with a background in technology who is passionate about digital marketing and data analysis.
-      </p>
-      <p class="about-text">
-        Over the years, I've done both physical <strong>building PCs and coding frontend roles with HTML/CSS</strong> to querying backend databases with <strong>SQL</strong>. But along the way, I realized my true passion lies in using data to solve real business problems and drive growth. That’s why I pivoted into <strong>Digital Marketing</strong>.
-      </p>
-      <p class="about-text">
-        Because of this <strong>hybrid background</strong>, I don’t just focus on marketing strategy — but also on analytical thinking. I love diving into statistics, tracking consumer behavior, and backing up campaigns with data. Plus, having completed an <strong>internship in Thailand and studying in Ireland</strong> allow me to apply a global perspective to every project I undertake.
-      </p>
-      <p class="about-text">
-        In my free time, you can find me hiking, running, working out, thrifting, with my friends, or even find me at the park while I'm reading a book or seeing birds.
-      </p>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="section-head">Experience</div>
-
-      <div class="card">
-        <div class="card-date">Jul-Aug<br>2023</div>
-        <div>
-          <div class="card-title">Project Management Intern</div>
-          <div class="card-sub">Digitopolis Studio - Bangkok, Thailand</div>
-          <p class="card-desc">
-            I worked with the project manager to write up project requirements, draw up processes at the beginning of each project. I helped with tracking progress and following up with the relevant teams and task owners and updated the tracking.
-            Liaison and communication within the organization on progress of projects.
-          </p>
-          <div class="tags">
-            <span class="tag">Product Strategy</span>
-            <span class="tag">Project Management</span>
-            <span class="tag">UX/UI</span>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-head">Projects</div>
-
-      <a class="card" href="https://github.com/harristosuk/project_sql" target="_blank" rel="noopener">
-        <div class="card-date">Jul-Oct 2025</div>
-        <div>
-          <div class="card-title">
-            SQL Job Market Analysis Project
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M7 17L17 7M7 7h10v10"/>
-            </svg>
-          </div>
-          <div class="card-sub">Data Science Job Analysis based in 2023</div>
-          <p class="card-desc">
-            Analyzed a large dataset of data science job postings by using SQL and PostgreSQL to uncover insights about Data Analyst salaries, in-demand skills, and top-paying tools. Focused on identifying high-demand, high-paying skills while improving query design and analytical thinking.
-          </p>
-          <div class="tags" style="margin-top:16px">
-            <span class="tag">SQL</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Visual Studio Code</span>
-            <span class="tag">Git & GitHub</span>
-            <span class="tag">CTEs, Joins, Aggregations</span>
-          </div>
-        </div>
-      </a>
-
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section id="certifications">
-      <div class="section-head">Certifications</div>
-
-      <div class="card">
-        <div class="card-date">
-          <div class="cert-icon">
-            <!-- Google G — official brand paths -->
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="background:#fff;width:44px;height:44px;padding:4px;box-sizing:border-box">
-              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-            </svg>
-          </div>
-          Mar<br>2026
-        </div>
-        <div>
-          <div class="card-title">Google AI Professional Certificate</div>
-          <div class="card-sub">Google · Coursera</div>
-          <p class="card-desc">
-            Completed Google's AI Professional Certificate, covering foundational and applied AI concepts including machine learning, generative AI, prompt engineering, and responsible AI practices.
-          </p>
-          <div class="tags">
-            <span class="tag">Artificial Intelligence</span>
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Generative AI</span>
-            <span class="tag">Prompt Engineering</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-date">
-          <div class="cert-icon" style="background:#fff;padding:6px;">
-            <img src="sage-logo.png" alt="Sage" style="width:100%;height:100%;object-fit:contain;display:block;"/>
-          </div>
-          Apr<br>2026
-        </div>
-        <div>
-          <div class="card-title">Digital Cloud Financial Skills ROI — supported by ACCA 2026</div>
-          <div class="card-sub">Sage</div>
-          <p class="card-desc">
-            Completed Sage's ACCA-supported programme covering cloud-based financial tools, return on investment analysis, and modern accounting practices for digital business environments.
-          </p>
-          <div class="tags">
-            <span class="tag">Financial Accounting</span>
-            <span class="tag">Cloud Finance</span>
-            <span class="tag">ACCA</span>
-            <span class="tag">Sage</span>
-          </div>
-        </div>
-      </div>
-
-
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education">
-      <div class="section-head">Education</div>
-
-      <div class="edu-card">
-        <div class="edu-year">Current</div>
-        <div>
-          <div class="edu-degree">Bachelor of Business (Honours) Digital Marketing</div>
-          <div class="edu-school">South East Technological University - Wexford, Ireland</div>
-          <div class="edu-detail"></div>
-        </div>
-      </div>
-
-      <div class="edu-card">
-        <div class="edu-year">2022-2024</div>
-        <div>
-          <div class="edu-degree">Bachelor of Science (Information and Communication Technology)</div>
-          <div class="edu-school">Sripatum University - Bangkok, Thailand</div>
-          <!-- <div class="edu-detail">This is where i begin my analysis and statistics journey, writing SQL queries and managing databases using Microsoft SQL Server.
-            Also I attended to a start-up workshop where I brainstormed and pitched with my classmates about business ideas. 
-          </div> -->
-        </div>
-      </div>
-
-      <div class="edu-card">
-        <div class="edu-year">2019-2022</div>
-        <div>
-          <div class="edu-degree">Information Communication Technology (ICT)</div>
-          <div class="edu-school">Pongsawadi Technological College - Nonthaburi, Thailand</div>
-          <!-- <div class="edu-detail">I learned the fundamentals of the hardware and software from this college — Building a PC, Learning computer language from scratch (e.g. HTML5, CSS, SQL) and messing around with frameworks like Bootstrap.
-            Also I completed my Microsoft Office Specialist — Using advanced Excel formulas to organise data.
-          </div> -->
-        </div>
-      </div>
-
-    </section>
-
-
-  </main>
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0;font-size:15px;font-weight:600}
+.tags li{border:2px solid;border-radius:99px;padding:3px 14px}
+#p-about{color:var(--butter)}
+#p-about .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,90px)}
+#p-about p{margin:0 0 18px;max-width:62ch}#p-about strong{color:var(--pink)}
+#p-about h2{font-size:clamp(30px,4.4vw,48px);margin-top:0}#p-about h2+p{margin-top:22px;font-weight:600;color:var(--pink)}
+@media(max-width:640px){#p-about .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+main section{animation:rise .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(26px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+main{flex:1;display:flex;flex-direction:column}main section{flex:1}main [hidden]{display:none}</style>
+<main>
+<section id="p-about" class="band"><div class="in">
+  <div><h2>Turning data into marketing decisions — with a global perspective.</h2><p>Chavapol (Harris) Tosuk<br>Digital Marketing Student &amp; Data Analyst</p><p id="open">Available for internships, Jul-Aug 2027</p></div>
+  <div>
+    <p>I'm a business student with a background in technology who is passionate about digital marketing and data analysis.</p>
+    <p>Over the years, I've done everything from <strong>building PCs and coding front ends with HTML/CSS</strong> to querying databases with <strong>SQL</strong>. Along the way, I realized my true passion lies in using data to solve real business problems and drive growth. That’s why I pivoted into <strong>Digital Marketing</strong>.</p>
+    <p>Because of this <strong>hybrid background</strong>, I focus on analytical thinking as well as marketing strategy. I love diving into statistics, tracking consumer behavior, and backing up campaigns with data. Plus, completing an <strong>internship in Thailand and studying in Ireland</strong> allow me to apply a global perspective to every project I undertake.</p>
+    <p>In my free time, you can find me hiking, running, working out, thrifting, spending time with friends, or at the park reading a book or watching birds.</p>
+  </div>
 </div>
+<style>
+#open{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--pink);border-radius:99px;padding:5px 18px;font-weight:600}
+#open::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--clay);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.5)}}
+</style>
+
+</section>
+
+<style>
+.card{animation:card 9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes card{0%,12%{transform:translate(-104px,88px)}28%,50%{transform:none}66%,92%{transform:translate(104px,50px)}100%{transform:translate(-104px,88px)}}
+.tick{stroke-dasharray:1;animation:tick 9s infinite}@keyframes tick{0%,64%{stroke-dashoffset:1}72%,100%{stroke-dashoffset:0}}
+#p-experience{}#q text{font:16.5px ui-monospace,Menlo,Consolas,monospace;fill:var(--butter);white-space:pre}
+.ln{animation:type 14s calc(var(--i)*.9s) infinite backwards}
+@keyframes type{0%{clip-path:inset(0 100% 0 0)}8%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.db{animation:bob 2.4s ease-in-out infinite}
+#p-projects{}
+.p{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,4vw,60px);align-items:center}
+.p svg{display:block;width:100%;border-radius:14px}
+time{font-weight:600}
+h2{font-size:clamp(23px,2.6vw,34px);margin:6px 0 8px}
+h2+p{font-weight:600;margin:0}
+.p p+p,.c p+p{margin:12px 0 0;max-width:60ch}
+.go{display:inline-block;margin-top:20px;background:var(--butter);color:var(--plum);border-radius:99px;padding:0 24px;line-height:46px;font-weight:600;text-decoration:none}
+.go:hover{text-decoration:underline}
+@media(max-width:640px){.p{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="p-experience" class="band"><div class="in">
+  <article class="p"><svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" fill="#4a86bf"/><path d="M52 48h312v184H52z" fill="#2f6196"/><rect x="40" y="36" width="312" height="184" rx="8" fill="#fff6df"/><path d="M144 36v184M248 36v184" stroke="#f0cfa0" stroke-width="3"/><g fill="#0b1a33"><rect x="54" y="50" width="52" height="9" rx="4"/><rect x="158" y="50" width="64" height="9" rx="4"/><rect x="262" y="50" width="40" height="9" rx="4"/></g><g><rect x="54" y="74" width="76" height="42" rx="5" fill="#a9c8ee"/><rect x="54" y="126" width="76" height="42" rx="5" fill="#ffe0a0"/><rect x="262" y="74" width="76" height="42" rx="5" fill="#1c4070"/><path class="tick" pathLength="1" d="M286 95l10 10 20-22" fill="none" stroke="#ffe9b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g class="card"><path d="M168 98l78-10 6 46-78 10z" fill="#c9a77a"/><path d="M162 90l78-10 6 46-78 10z" fill="#f2b632"/><circle cx="202" cy="88" r="8" fill="#0b1a33"/><path d="M178 112l46-6M180 122l30-4" stroke="#ffe9b8" stroke-width="5" stroke-linecap="round"/></g></g></svg><div><time>Jul-Aug 2023</time><h2>Project Management Intern</h2><p>Digitopolis Studio - Bangkok, Thailand</p>
+  <p>I worked with the project manager to write up project requirements and draw up processes at the beginning of each project. I helped track progress, followed up with the relevant teams and task owners, and kept the tracking up to date. I also handled communication within the organization on the progress of projects.</p><ul class="tags"><li>Product Strategy</li><li>Project Management</li><li>UX/UI</li></ul></div></article>
+</div></section>
+<section id="p-projects" class="band"><div class="in">
+  <article class="p"><svg id="q" viewBox="0 0 400 260" role="img" aria-label="An SQL query being typed next to a database"><rect width="400" height="260" fill="#10264a"/><path d="M0 0h400v40H0z" fill="#1b3560"/><circle cx="24" cy="20" r="6" fill="#4a86bf"/><circle cx="44" cy="20" r="6" fill="#a9c8ee"/><circle cx="64" cy="20" r="6" fill="#ffe9b8"/><g class="ln" style="--i:0;--n:14"><text x="34" y="84" xml:space="preserve"><tspan fill="#a9c8ee">SELECT</tspan> skills,</text></g><g class="ln" style="--i:1;--n:25"><text x="34" y="111" xml:space="preserve">  <tspan fill="#f2b632">COUNT</tspan>(job_id) <tspan fill="#a9c8ee">AS </tspan>demand</text></g><g class="ln" style="--i:2;--n:17"><text x="34" y="138" xml:space="preserve"><tspan fill="#a9c8ee">FROM</tspan> job_postings</text></g><g class="ln" style="--i:3;--n:28"><text x="34" y="165" xml:space="preserve"><tspan fill="#a9c8ee">WHERE</tspan> title = 'Data Analyst'</text></g><g class="ln" style="--i:4;--n:15"><text x="34" y="192" xml:space="preserve"><tspan fill="#a9c8ee">GROUP BY</tspan> skills</text></g><g class="ln" style="--i:5;--n:21"><text x="34" y="219" xml:space="preserve"><tspan fill="#a9c8ee">ORDER BY</tspan> demand <tspan fill="#a9c8ee">DESC</tspan>;</text></g><g transform="translate(14 14)"><g class="db"><path d="M306 176v46c0 6 15 11 34 11s34-5 34-11v-46z" fill="#4a86bf"/><path d="M306 192c0 6 15 11 34 11s34-5 34-11M306 208c0 6 15 11 34 11s34-5 34-11" fill="none" stroke="#0b1a33" stroke-width="4"/><ellipse cx="340" cy="176" rx="34" ry="11" fill="#a9c8ee"/></g></g></svg><div><time>Jul-Oct 2025</time><h2>SQL Job Market Analysis Project</h2><p>Data Science Job Analysis based in 2023</p>
+  <p>Analyzed a large dataset of data science job postings by using SQL and PostgreSQL to uncover insights about Data Analyst salaries, in-demand skills, and top-paying tools. Focused on identifying high-demand, high-paying skills while improving query design and analytical thinking.</p><ul class="tags"><li>SQL</li><li>PostgreSQL</li><li>Visual Studio Code</li><li>Git &amp; GitHub</li><li>CTEs, Joins, Aggregations</li></ul>
+  <a class="go" href="https://github.com/harristosuk/project_sql">See it on GitHub</a></div></article>
+</div></section>
+
+<style>
+.seal{float:right;width:clamp(96px,13vw,150px);margin:0 0 8px 16px;transform:rotate(8deg);animation:stamp .5s .15s cubic-bezier(.3,1.6,.5,1) backwards;transition:transform .3s}
+.c+.c .seal{animation-delay:.45s;transform:rotate(-7deg)}.c:hover .seal{transform:rotate(0) scale(1.08)}
+@keyframes stamp{from{transform:scale(1.9) rotate(-14deg);opacity:0}}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{transform:translateY(-3px) rotate(12deg)}}
+#p-certifications{}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);}
+.c{border-top:3px solid #2f5088;padding-top:18px}
+#world{position:relative;display:flow-root;margin-bottom:44px}
+#signs{position:absolute;overflow:hidden;pointer-events:none;top:calc(-1*clamp(48px,7vw,96px));left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));height:clamp(400px,68svh,680px)}
+#signs b{position:absolute;left:0;top:0;white-space:nowrap;background:var(--butter);color:var(--plum);border-radius:99px;padding:6px 18px;font:400 clamp(17px,2vw,24px)/1.3 "Dela Gothic One",Impact,sans-serif}
+#globe{display:block;background:linear-gradient(#0a1730,#132c56);width:calc(100% + 2*max(5vw,16px));height:clamp(400px,68svh,680px);margin:calc(-1*clamp(48px,7vw,96px)) calc(-1*max(5vw,16px)) 0;touch-action:pan-y;cursor:grab;outline-offset:-6px}
+#globe.hold{cursor:grabbing}#globe:focus-visible,#stops :focus-visible{outline-color:var(--butter)}
+#stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
+#stops i{position:absolute;left:12.5%;right:12.5%;top:12px;height:4px;border-radius:4px;background:#2f5088}
+#stops u{display:block;height:100%;border-radius:4px;background:var(--clay);transform-origin:0 0;transform:scaleX(0)}
+#stops button{position:relative;background:none;color:var(--butter);border:0;padding:36px 4px 6px;line-height:1.35;display:flex;flex-direction:column;align-items:center}
+#stops button::before{content:"";position:absolute;left:50%;top:0;box-sizing:border-box;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#2f5088;border:5px solid #0f2242;transition:background .3s,transform .3s}
+#stops [aria-pressed=true]::before{background:var(--clay);transform:scale(1.35)}
+#stops b,#stops span{display:block}#stops b{font-size:clamp(14px,2vw,20px)}#stops span{font-size:clamp(13px,1.6vw,16px);color:var(--pink)}
+#p-education{color:var(--butter)}
+#p-education ol{list-style:none;margin:0;padding:0}
+#p-education li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:4px 32px;padding:22px 0;border-top:2px solid #2f5088}
+#p-education li:first-child{border:0;padding-top:0}
+#p-education time{color:var(--pink);font:400 clamp(18px,2vw,25px)/1.5 "Dela Gothic One",Impact,sans-serif}
+#p-education h2{margin-top:0}
+@media(max-width:640px){.two,#p-education li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="p-certifications" class="band"><div class="in">
+  <div class="two">
+  <article class="c"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><path d="M38 78l-10 38 20-9 8 11 8-34zM82 78l10 38-20-9-8 11-8-34z" fill="#4a86bf"/><circle cx="60" cy="54" r="38" fill="#d99a1f" stroke="#d99a1f" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 14.92"/><circle cx="60" cy="54" r="33" fill="#f2b632"/><path d="M34 44a28 28 0 0 1 32-17" fill="none" stroke="#ffe39a" stroke-width="5" stroke-linecap="round"/><path class="tw" d="M60 32q4 18 22 22-18 4-22 22-4-18-22-22 18-4 22-22z" fill="#ffe9b8"/></svg><time>Mar 2026</time><h2>Google AI Professional Certificate</h2><p>Google · Coursera</p><p>Completed Google's AI Professional Certificate, covering foundational and applied AI concepts including machine learning, generative AI, prompt engineering, and responsible AI practices.</p><ul class="tags"><li>Artificial Intelligence</li><li>Machine Learning</li><li>Generative AI</li><li>Prompt Engineering</li></ul></article>
+  <article class="c"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><path d="M38 78l-10 38 20-9 8 11 8-34zM82 78l10 38-20-9-8 11-8-34z" fill="#4a86bf"/><circle cx="60" cy="54" r="38" fill="#d99a1f" stroke="#d99a1f" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 14.92"/><circle cx="60" cy="54" r="33" fill="#f2b632"/><path d="M34 44a28 28 0 0 1 32-17" fill="none" stroke="#ffe39a" stroke-width="5" stroke-linecap="round"/><g stroke="#0b1a33" stroke-width="3" fill="#ffe9b8"><ellipse cx="60" cy="69" rx="19" ry="7"/><ellipse cx="60" cy="60" rx="19" ry="7"/><ellipse class="tw" cx="60" cy="49" rx="19" ry="7"/></g></svg><time>Apr 2026</time><h2>Digital Cloud Financial Skills ROI — supported by ACCA 2026</h2><p>Sage</p><p>Completed Sage's ACCA-supported programme covering cloud-based financial tools, return on investment analysis, and modern accounting practices for digital business environments.</p><ul class="tags"><li>Financial Accounting</li><li>Cloud Finance</li><li>ACCA</li><li>Sage</li></ul></article>
+  </div>
+</div></section>
+<section id="p-education" class="band"><div class="in">
+  <div id="world"><canvas id="globe" tabindex="0" role="img" aria-label="A playful 3D Earth where a figure walks forward in time, past pottery in Nonthaburi, Wat Arun in Bangkok, Hook Lighthouse in Wexford and the Dom Tower in Utrecht. Drag, or use the left and right arrow keys, to walk."></canvas><div id="signs" aria-hidden="true"><b>2019-2022</b><b>2022-2024</b><b>Now</b><b>Feb-Jun 2027</b></div>
+  <div id="stops"><i><u id="bar"></u></i><button aria-pressed="true"><b>Nonthaburi</b><span>2019-2022</span></button><button aria-pressed="false"><b>Bangkok</b><span>2022-2024</span></button><button aria-pressed="false"><b>Wexford</b><span>Now</span></button><button aria-pressed="false"><b>Utrecht</b><span>Feb-Jun 2027</span></button></div></div>
+  <ol>
+  <li><time>Feb-Jun 2027</time><div><h2>Erasmus Semester Exchange</h2><p>HU University of Applied Sciences Utrecht - Utrecht, Netherlands</p></div></li>
+  <li><time>Current</time><div><h2>Bachelor of Business (Honours) Digital Marketing</h2><p>South East Technological University - Wexford, Ireland</p></div></li>
+  <li><time>2022-2024</time><div><h2>Bachelor of Science (Information and Communication Technology)</h2><p>Sripatum University - Bangkok, Thailand</p></div></li>
+  <li><time>2019-2022</time><div><h2>Information Communication Technology (ICT)</h2><p>Pongsawadi Technological College - Nonthaburi, Thailand</p></div></li>
+  </ol>
+</div></section>
+<style>
+#p-contact .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);width:100%}
+#p-contact h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:0}
+#p-contact .when{font-size:21px;font-weight:600;color:var(--pink);margin:14px 0 0}#p-contact .when+p{margin:16px 0 28px;max-width:44ch}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.act>*{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:8px;border:1.5px solid var(--butter);font:600 17px/1 Figtree,system-ui,sans-serif;background:none;color:var(--butter)}
+.act a{background:var(--butter);color:var(--plum)}.act a:hover{text-decoration:none;background:#fff3d6}
+.act button:hover{background:#ffe9b81f}
+#p-contact dl{margin:0;border-top:1px solid #3d62a0}
+#p-contact dl div{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,3fr);gap:4px 24px;padding:19px 0;border-bottom:1px solid #3d62a0}
+#p-contact dt{color:var(--pink)}#p-contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#p-contact dd span{display:block;font-weight:400}
+#p-contact dd a{display:block;margin:-10px 0;padding:10px 0;text-decoration:none}#p-contact dd a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){#p-contact .in{grid-template-columns:minmax(0,1fr)}.act>*{flex:1 1 140px}}
+body>footer{color:var(--butter);display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding:18px max(5vw,16px);font-weight:600;line-height:44px;border-top:2px solid #2f5088}
+</style>
+<section id="p-contact" class="band"><div class="in">
+  <div>
+    <h2>Available for a summer internship</h2>
+    <p class="when">July and August 2027</p>
+    <p>I combine digital marketing with data analysis. If you have a role or a project that fits, email is the best way to reach me.</p>
+    <div class="act"><a href="mailto:harris.tosuk@gmail.com">Email me</a><button id="copy" aria-live="polite">Copy email</button></div>
+  </div>
+  <dl>
+    <div><dt>Email</dt><dd><a id="mail" href="mailto:harris.tosuk@gmail.com">harris.tosuk@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/chavapol-harris-tosuk/">chavapol-harris-tosuk</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/harristosuk">harristosuk</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/ritzcvp/">ritzcvp</a></dd></div>
+    <div><dt>Location</dt><dd>Ireland and the Netherlands</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><a href="#home">Harris Tosuk, 2026</a><a id="next" href="#about">Next: about</a></footer>
 
 <script>
-  // Dot + ring cursor — desktop only
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const dot  = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let rx = mx, ry = my;
+{
+const $=i=>document.getElementById(i);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy email',2500)}catch{$('copy').textContent='Select the address to copy'}};
 
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px';
-      dot.style.top  = my + 'px';
-    });
+/* The leather: the name is drawn as a soft height map, then lit in a shader. */
+const top=$('top'),cv=$('gl'),h1=$('name');
+const g=cv.getContext('webgl',{alpha:false});
+let draw=()=>{},shape=()=>{},arrive=()=>{};
+if(g){
+ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+ const FS=`precision highp float;uniform vec2 S,L;uniform float d;uniform sampler2D T,B;uniform vec3 P[12];
+ float print(vec2 p,vec2 c,float a){vec2 q=p-c;q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;q.y*=.72;float r=length(q);if(r>47.)return 0.;
+  return smoothstep(46.,20.,r)*(sin((r+sin(q.x*.11)*2.4+sin(q.y*.09+1.)*2.4)*1.25)*1.7*.32-2.2);}
+ float H(vec2 p){float t=smoothstep(.05,.95,texture2D(T,p/S).r);
+  float b=0.;
+  for(int i=0;i<12;i++){vec3 k=P[i];if(k.z>0.)b+=print(p,k.xy,float(i)*1.7+.5)*k.z;}
+  return b+t*15.-smoothstep(.1,.9,texture2D(T,p/S).g)*1.4;}
+ void main(){vec2 p=vec2(gl_FragCoord.x/d,S.y-gl_FragCoord.y/d);float e=1.2,c=H(p);
+  vec2 gb=(texture2D(B,p/900.).rg-.5)*3.;vec3 N=normalize(vec3(vec2(c-H(p+vec2(e,0)),c-H(p+vec2(0,e)))/e-gb*(1.-.6*texture2D(T,p/S).r),1.1));
+  vec3 l=normalize(vec3(L-p,230.)),k=normalize(vec3(-.35,-.75,.75));
+  float f=max(dot(N,k),0.)*.72+max(dot(N,l),0.)*.42;
+  float s=pow(max(dot(N,normalize(l+vec3(0,0,1))),0.),34.)*.2+pow(max(dot(N,normalize(k+vec3(0,0,1))),0.),40.)*.22;
+  float t=smoothstep(.3,.7,texture2D(T,p/S).r);
+  vec3 lo=mix(vec3(.018,.045,.125),vec3(.62,.44,.26),t),hi=mix(vec3(.10,.215,.44),vec3(1.,.93,.74),t);
+  float m=smoothstep(.3,.7,texture2D(T,p/S).b);lo=mix(lo,vec3(.78,.68,.46),m);hi=mix(hi,vec3(1.,.94,.76),m);s*=1.-m*.6;
+  vec3 top=mix(lo,hi,smoothstep(.12,.92,f))+s,M=normalize(vec3(-gb*.8,1.1));
+  float pf=max(dot(M,k),0.)*.72+max(dot(M,vec3(-.1,-.3,.95)),0.)*.42,ps=pow(max(dot(M,normalize(k+vec3(0,0,1))),0.),40.)*.045;
+  vec3 low=mix(vec3(.018,.045,.115),vec3(.075,.155,.315),smoothstep(.12,.92,pf))+ps*vec3(.7,.85,1.);
+  gl_FragColor=vec4(mix(top,low,S.y<420.?smoothstep(S.y-130.,S.y-4.,p.y)*(1.-m):0.),1.);}`;
+ /* the hide: folds and pebbled grain, repeating every 900px, stored as slopes */
+ const FB=`precision highp float;uniform float z;float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+ float n(vec2 p,float w){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);vec2 a=mod(i,w),b=mod(i+1.,w);return mix(mix(h(a),h(vec2(b.x,a.y)),f.x),mix(h(vec2(a.x,b.y)),h(b),f.x),f.y);}
+ float cell(vec2 p){p/=6.;vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),q=mod(i+o,150.);float d=length(o+.5+.8*(vec2(h(q),h(q+51.))-.5)-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return smoothstep(0.,.32,b-a)*1.25-a*a*.9;}
+ float H(vec2 p){return n(p/150.,6.)*21.+n(p/50.+7.,18.)*4.5+n(p/18.,50.)*1.1+cell(p)*(.26+.3*n(p/50.,18.));}
+ void main(){vec2 p=gl_FragCoord.xy*z;float e=.7,c=H(p);gl_FragColor=vec4(vec2(H(p+vec2(e,0))-c,H(p+vec2(0,e))-c)/e/3.+.5,0.,1.);}`;
+ const FT=`precision highp float;uniform float z;uniform sampler2D B;void main(){vec2 p=gl_FragCoord.xy*z,b=(texture2D(B,p/900.).rg-.5)*3.;vec3 N=normalize(vec3(-b*.8,1.1)),k=normalize(vec3(-.35,-.75,.75));
+ float f=max(dot(N,k),0.)*.72+max(dot(N,vec3(-.1,-.3,.95)),0.)*.42,s=pow(max(dot(N,normalize(k+vec3(0,0,1))),0.),40.)*.045;gl_FragColor=vec4(mix(vec3(.018,.045,.115),vec3(.075,.155,.315),smoothstep(.12,.92,f))+s*vec3(.7,.85,1.),1.);}`;
+ const build=fs=>{const o=g.createProgram();for(const [t,c] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,fs]]){const q=g.createShader(t);g.shaderSource(q,c);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(q));g.attachShader(o,q)}g.bindAttribLocation(o,0,'a');g.linkProgram(o);return o};
+ const tan=()=>{/* returns the slope texture, and paints the page behind everything */
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+  const target=(n,wrap,min)=>{const t=g.createTexture(),f=g.createFramebuffer();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,n,n,0,g.RGBA,g.UNSIGNED_BYTE,null);for(const [k,v] of [[g.TEXTURE_WRAP_S,wrap],[g.TEXTURE_WRAP_T,wrap],[g.TEXTURE_MIN_FILTER,min]])g.texParameteri(g.TEXTURE_2D,k,v);g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.viewport(0,0,n,n);return t};
+  const a=build(FB);g.useProgram(a);g.uniform1f(g.getUniformLocation(a,'z'),900/2048);const B=target(2048,g.REPEAT,g.LINEAR);g.drawArrays(g.TRIANGLES,0,3);
+  const n=(devicePixelRatio||1)>1?1350:900,b=build(FT);target(n,g.CLAMP_TO_EDGE,g.LINEAR);g.bindTexture(g.TEXTURE_2D,B);g.useProgram(b);g.uniform1f(g.getUniformLocation(b,'z'),900/n);g.drawArrays(g.TRIANGLES,0,3);
+  const px=new Uint8ClampedArray(n*n*4);g.readPixels(0,0,n,n,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(px.buffer));g.bindFramebuffer(g.FRAMEBUFFER,null);
+  const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').putImageData(new ImageData(px,n,n),0,0);
+  c.toBlob(o=>{if(o)document.body.style.background=`#0f2242 url(${URL.createObjectURL(o)}) 0 0/900px 900px`},'image/jpeg',.9);return B};
+ const pr=g.createProgram();
+ for(const [t,s] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);g.attachShader(pr,o)}
+ g.linkProgram(pr);
+ if(g.getProgramParameter(pr,g.LINK_STATUS)){
+  const hide=tan();g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,hide);g.activeTexture(g.TEXTURE0);g.useProgram(pr);g.uniform1i(g.getUniformLocation(pr,'B'),1);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+  g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');
+  const loc=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());
+  for(const [k,v] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);
+  const U=k=>g.getUniformLocation(pr,k),uS=U('S'),uL=U('L'),ud=U('d'),uP=U('P'),tc=document.createElement('canvas'),x=tc.getContext('2d');
+  let W=1,Hh=1,d=1,lx=0,ly=0,tx=0,ty=0,raf=0,navY=0,sweep=0;
+  /* Fingerprints: the first four are set in the corners, the rest are where people press. */
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,pr12=Array.from({length:12},()=>({x:0,y:0,t:0}));let nextP=4;for(const a of top.querySelectorAll('nav a'))a.onclick=e=>{if(e.detail)a.blur()};
+  const corners=()=>{const big=Hh>420;[[.06,navY*.32],[.94,navY*.28],[.89,navY-72],[.12,navY-76]].forEach(([a,y],i)=>{pr12[i].x=W*a;pr12[i].y=i<2||big?y:-200})};
+  const wake=()=>{raf=raf||requestAnimationFrame(draw)};
+  draw=()=>{raf=0;const now=performance.now();let busy=false;
+   if(sweep){const k=Math.min(1,(now-sweep)/2200),e=1-(1-k)**3;tx=lx=W*(-.1+.42*e);ty=ly=Hh*(.75-.5*e);if(k<1)busy=true;else sweep=0}
+   lx+=(tx-lx)*.14;ly+=(ty-ly)*.14;
+   const a=new Float32Array(36);pr12.forEach((p,i)=>{let k=0;if(p.t){k=calm?1:Math.max(0,Math.min(1,(now-p.t)/260));if(k<1)busy=true}a.set([p.x,p.y,k],i*3)});
+   g.uniform3fv(uP,a);g.uniform2f(uL,lx,ly);g.drawArrays(g.TRIANGLES,0,3);
+   if(busy||Math.abs(tx-lx)+Math.abs(ty-ly)>1)wake()};
+  arrive=()=>{const n=performance.now();nextP=4;pr12.forEach((p,i)=>p.t=i<4?n+500+i*330:0);if(!calm)sweep=n;wake()};
+  top.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;const r=top.getBoundingClientRect(),p=pr12[nextP];nextP=nextP<11?nextP+1:4;p.x=e.clientX-r.left;p.y=e.clientY-r.top;p.t=performance.now();wake()});
+  shape=()=>{if(!top.clientWidth||!top.querySelector('nav a:last-child').offsetWidth)return;W=top.clientWidth;Hh=top.clientHeight;d=Math.min(devicePixelRatio||1,2);
+   cv.width=tc.width=W*d;cv.height=tc.height=Hh*d;
+   const name=h1.textContent,lines=W<700||name.length>13?name.split(/\s+/):[name],bh=h1.clientHeight,F=s=>`${s}px "Dela Gothic One",Impact,sans-serif`;
+   x.font=F(100);const mw=Math.max(...lines.map(l=>x.measureText(l).width));
+   const fs=Math.min(W*.86/mw*100,bh*.74/lines.length,260);
+   x.fillStyle='#000';x.fillRect(0,0,tc.width,tc.height);
+   x.font=F(fs*d);x.textAlign='center';x.textBaseline='middle';x.fillStyle=x.shadowColor='#f00';x.shadowBlur=Math.max(5,fs*.075)*d;x.shadowOffsetX=tc.width*2;
+   lines.forEach((l,i)=>x.fillText(l,W*d/2-tc.width*2,(h1.offsetTop+bh*.52+(i-(lines.length-1)/2)*fs*1.02)*d));
+   const hr=top.getBoundingClientRect(),as=[...top.querySelectorAll('nav a')].filter(a=>a.offsetWidth),ns=parseFloat(getComputedStyle(as[0]).fontSize);
+   x.globalCompositeOperation='lighter';x.font=F(ns*d);x.fillStyle=x.shadowColor='#0f0';x.shadowBlur=ns*.07*d;
+   for(const a of as){const r=a.getBoundingClientRect();x.fillText(a.textContent,(r.left-hr.left+r.width/2)*d-tc.width*2,(r.top-hr.top+r.height*.52)*d)}
+   x.shadowColor='transparent';x.shadowOffsetX=0;x.fillStyle='#00f';
+   for(const a of as){const r=a.getBoundingClientRect();x.fillText(a.textContent,(r.left-hr.left+r.width/2)*d,(r.top-hr.top+r.height*.52)*d)}
+   x.globalCompositeOperation='source-over';navY=as[0].getBoundingClientRect().top-hr.top;corners();
+   x.shadowColor='transparent';x.shadowOffsetX=0;
+   g.viewport(0,0,cv.width,cv.height);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,tc);
+   g.uniform2f(uS,W,Hh);g.uniform1f(ud,d);
+   ty=Math.min(ty,Hh);if(!tx){tx=lx=W*.3;ty=ly=Hh*.25}
+   draw()};
+  top.addEventListener('pointermove',e=>{const r=top.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;sweep=0;wake()});
+  document.documentElement.classList.add('gl');
+  const ro=new ResizeObserver(()=>shape());ro.observe(top);
+  document.fonts.load('100px "Dela Gothic One"').then(()=>shape(),()=>{});
+ }
+}
+/* Each menu item is its own page, chosen by the #name in the address. */
+const pages=['about','experience','projects','certifications','education','contact'];
+const go=()=>{const k=pages.indexOf(location.hash.slice(1)),v=pages[k],nx=pages[k+1]||'home';
+ document.body.classList.toggle('home',k<0);
+ for(const p of pages)$('p-'+p).hidden=p!==v;
+ for(const a of top.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ h1.textContent=k<0?'Harris Tosuk':v[0].toUpperCase()+v.slice(1);
+ document.title=k<0?'Harris Tosuk':h1.textContent+' - Harris Tosuk';
+ $('next').href='#'+nx;$('next').textContent=nx==='home'?'Back to home':'Next: '+nx;
+ scrollTo({top:0,behavior:'instant'});shape();arrive()};
+addEventListener('hashchange',go);go();
+}
+</script>
+<script>
+/* The walkable planet on the Education page. Plain WebGL, no library. */
+{
+const cv=document.getElementById('globe'),box=document.getElementById('world'),btns=[...document.querySelectorAll('#stops button')];
+const gl=cv.getContext('webgl',{alpha:true,antialias:true});
+if(!gl)box.hidden=true;else{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,PI=Math.PI,R=7,{sin,cos,abs,min,max,sqrt}=Math;
+const P='#2c0f22',B='#ffe9b8',W='#fff6e2',C='#ee5f4c',K='#ffc4b4',D='#c23f38',M='#8f2f3c',S='#5d2c50',O='#ff8f6b';
+const STOPS=[-1.25,-.5,.5,1.25];          /* date order, left to right: Nonthaburi, Bangkok, Wexford, Utrecht */
+/* matrices, column-major */
+const mul=(a,b)=>{const o=[];for(let c=0;c<4;c++)for(let r=0;r<4;r++)o.push(a[r]*b[c*4]+a[r+4]*b[c*4+1]+a[r+8]*b[c*4+2]+a[r+12]*b[c*4+3]);return o};
+const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],Sc=k=>[k,0,0,0,0,k,0,0,0,0,k,0,0,0,0,1];
+const Rx=a=>[1,0,0,0,0,cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1],Ry=a=>[cos(a),0,-sin(a),0,0,1,0,0,sin(a),0,cos(a),0,0,0,0,1],Rz=a=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,0,0,0,1];
+const m=(...a)=>a.reduce(mul),I=T(0,0,0);
+const at=(ang,tilt,h=0)=>m(Rz(-ang),Rx(tilt),T(0,R+h,0));
+/* shape builder: every shape goes into the current list */
+let out=[];
+const rgb=h=>h.map?h:[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const v=(p,n,c,X)=>out.push(X[0]*p[0]+X[4]*p[1]+X[8]*p[2]+X[12],X[1]*p[0]+X[5]*p[1]+X[9]*p[2]+X[13],X[2]*p[0]+X[6]*p[1]+X[10]*p[2]+X[14],
+ X[0]*n[0]+X[4]*n[1]+X[8]*n[2],X[1]*n[0]+X[5]*n[1]+X[9]*n[2],X[2]*n[0]+X[6]*n[1]+X[10]*n[2],...c);
+const quad=(a,b,c,d,n,k,X)=>{for(const p of [a,b,c,a,c,d])v(p,n,k,X)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const flat=(a,b,c,d,o,k,X)=>{k=rgb(k);let n=cross(sub(b,a),sub(c,a));const e=sub(a,o);if(n[0]*e[0]+n[1]*e[1]+n[2]*e[2]<0)n=n.map(x=>-x);quad(a,b,c,d,n,k,X)};
+const block=(w,h,d,col,X,t=1,td=t)=>{const k=rgb(col),x=w/2,z=d/2,u=x*t,q=z*td,o=[0,h/2,0],a=[[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z]],b=[[-u,h,-q],[u,h,-q],[u,h,q],[-u,h,q]];
+ for(let i=0;i<4;i++){const j=(i+1)%4;flat(a[i],a[j],b[j],b[i],o,k,X)}if(u||q)flat(...b,o,k,X);flat(...a,o,k,X)};
+const roof=(w,h,d,col,X)=>block(w,h,d,col,X,1,0);
+const lathe=(pts,col,X,seg=20,soft=false)=>{const k=rgb(col),N=[];
+ for(let i=0;i<pts.length-1;i++){const dr=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1],l=sqrt(dr*dr+dy*dy)||1;N.push([dy/l,-dr/l])}
+ const nv=i=>{const a=N[max(0,i-1)],b=N[min(N.length-1,i)];return[a[0]+b[0],a[1]+b[1]]};
+ for(let i=0;i<pts.length-1;i++)for(let s=0;s<seg;s++){const a=s/seg*2*PI,b=(s+1)/seg*2*PI,n0=soft?nv(i):N[i],n1=soft?nv(i+1):N[i],p=(q,t)=>[q[0]*cos(t),q[1],q[0]*sin(t)];
+  const [q,w]=[pts[i],pts[i+1]];v(p(q,a),p(n0,a),k,X);v(p(q,b),p(n0,b),k,X);v(p(w,b),p(n1,b),k,X);v(p(q,a),p(n0,a),k,X);v(p(w,b),p(n1,b),k,X);v(p(w,a),p(n1,a),k,X)}};
+const cyl=(r,h,col,X,r2=r,seg=20)=>lathe([[0,0],[r,0],[r2,h],[0,h]],col,X,seg);
+const ball=(r,col,X,sy=1,from=0)=>lathe(Array.from({length:11},(_,i)=>{const a=-PI/2+from+(PI-from)*i/10;return[max(0,r*cos(a)),r*sy*sin(a)]}),col,X,18,true);
+const ring=(r,t,col,X,seg=26)=>lathe(Array.from({length:9},(_,i)=>[r+t*cos(i*PI/4),t*sin(i*PI/4)]),col,X,seg,true);
+const rod=(a,b,r,col,X)=>{const d=sub(b,a),l=sqrt(d[0]**2+d[1]**2+d[2]**2),y=d.map(x=>x/l),x0=abs(y[1])>.9?[1,0,0]:[0,1,0];let x=cross(x0,y);const q=sqrt(x[0]**2+x[1]**2+x[2]**2);x=x.map(e=>e/q);const z=cross(x,y);
+ cyl(r,l,col,mul(X,[...x,0,...y,0,...z,0,...a,1]),r,8)};
+const shade=(r,X,rz=r)=>{const k=rgb('#4c6b35');for(let i=0;i<24;i++){const a=i/12*PI,b=(i+1)/12*PI;v([0,.03,0],[0,1,0],k,X);v([r*cos(a),.03,rz*sin(a)],[0,1,0],k,X);v([r*cos(b),.03,rz*sin(b)],[0,1,0],k,X)}};
+const make=f=>{out=[];f();const b=gl.createBuffer(),n=out.length/9;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(out),gl.STATIC_DRAW);return{b,n}};
 
-    (function lerpRing() {
-      rx += (mx - rx) * 0.10;
-      ry += (my - ry) * 0.10;
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(lerpRing);
-    })();
 
-    document.querySelectorAll('a, button, .card, .edu-card, .nav-item, .social-link').forEach(el => {
-      el.addEventListener('mouseenter', () => { dot.classList.add('hovering'); ring.classList.add('hovering'); });
-      el.addEventListener('mouseleave', () => { dot.classList.remove('hovering'); ring.classList.remove('hovering'); });
-    });
-  }
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{const l=sqrt(dot(a,a));return a.map(x=>x/l)};
+const ground=make(()=>{const k=[0,0,0],a=96,b=64,q=(i,j)=>{const t=j/b*PI,s=i/a*2*PI;return[sin(t)*cos(s),cos(t),sin(t)*sin(s)]};
+ for(let i=0;i<a;i++)for(let j=0;j<b;j++)for(const [x,y] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const p=q(i+x,j+y);v(p.map(e=>e*R),p,k,I)}});
+const halo=make(()=>{const k=[0,0,0];for(const p of [[-1,-1,0],[1,-1,0],[1,1,0],[-1,-1,0],[1,1,0],[-1,1,0]])v(p.map(e=>e*R*1.5),[0,0,1],k,I)});
 
-  // Active nav on scroll
-  const sections = document.querySelectorAll('section[id], footer');
-  const navItems = document.querySelectorAll('.nav-item[data-section]');
+/* ---- everything standing on it ---- */
+const gap=(a,b)=>abs(Math.atan2(sin(a-b),cos(a-b)));
+const tree=(ang,tilt,k,col)=>{const X=mul(at(ang,tilt),Sc(k));shade(.36,X);cyl(.06,.4,'#6b4a33',X);ball(.34,col,mul(X,T(0,.66,0)),1.1);ball(.22,col,mul(X,T(.2,.52,.1)));ball(.2,col,mul(X,T(-.19,.56,.06)))};
+const palm=(ang,tilt,k)=>{const X=mul(at(ang,tilt),Sc(k));shade(.3,X);rod([0,0,0],[.08,.5,0],.04,'#8a6a48',X);rod([.08,.5,0],[.1,.95,0],.034,'#8a6a48',X);
+ for(let i=0;i<8;i++){const Y=m(X,T(.1,.95,0),Ry(i*PI/4));flat([0,0,-.05],[0,0,.05],[.27,.09,.07],[.27,.09,-.07],[0,-1,0],i%2?'#4f8a3c':'#3f7534',Y);flat([.27,.09,-.07],[.27,.09,.07],[.5,-.12,.01],[.5,-.12,-.01],[0,-1,0],i%2?'#4f8a3c':'#3f7534',Y)}};
+/* a square plan with stepped-in corners, the plan of a Thai prang */
+const Q=[[1,.42],[.88,.42],[.88,.6],[.76,.6],[.76,.76],[.6,.76],[.6,.88],[.42,.88],[.42,1]],PLAN=[0,1,2,3].flatMap(i=>Q.map(([a,b])=>[[a,b],[-b,a],[-a,-b],[b,-a]][i]));
+const gold=(k,t)=>[[1.02,.60,.22],[.84,.43,.13],[1.24,.84,.36],[.40,.18,.06]][k].map(x=>x*t);
+const slab=(w,u,y,h,k,X)=>{const n=PLAN.length,lo=gold(k,1.12),hi=gold(k,.84);for(let i=0;i<n;i++){const a=PLAN[i],b=PLAN[(i+1)%n],N=unit([b[1]-a[1],.12,a[0]-b[0]]);
+  const p=[a[0]*w,y,a[1]*w],q=[b[0]*w,y,b[1]*w],r=[b[0]*u,y+h,b[1]*u],s=[a[0]*u,y+h,a[1]*u],g=dot(N,[a[0]+b[0],0,a[1]+b[1]])<0?[-N[0],N[1],-N[2]]:N;
+  v(p,g,lo,X);v(q,g,lo,X);v(r,g,hi,X);v(p,g,lo,X);v(r,g,hi,X);v(s,g,hi,X);const c=gold(k,1.05);v([0,y+h,0],[0,1,0],c,X);v(r,[0,1,0],c,X);v(s,[0,1,0],c,X)}};
+const pile=(pts,X,n)=>{/* thin mouldings stacked along a height and width profile */
+ const H=pts[pts.length-1][0],wid=y=>{let i=0;while(i<pts.length-2&&y>pts[i+1][0])i++;const [a,b]=[pts[i],pts[i+1]];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])};
+ const s=pts[0][0],h=(H-s)/n;for(let i=0;i<n;i++){const y=s+i*h,w=wid(y+h/2);slab(w*1.07,w*1.07,y,h*.28,2,X);slab(w*.93,w*.93,y+h*.28,h*.2,3,X);slab(w,w*.97,y+h*.48,h*.52,i%2,X)}};
+const trident=(X,k)=>{X=mul(X,Sc(k));const g=[1.6,1.25,.6];rod([0,0,0],[0,.34,0],.022,g,X);for(const a of [-1,1])for(const [x,z] of [[a*.09,0],[0,a*.09]]){rod([0,.1,0],[x,.16,z],.015,g,X);rod([x,.16,z],[x,.27,z],.015,g,X)}ball(.05,[1.7,1.5,.95],mul(X,T(0,.36,0)))};
+const hall=(X,w,d)=>{block(w*1.1,.06,d*1.1,'#d8cfbd',X);block(w,.24,d,'#f5efe0',mul(X,T(0,.06,0)));for(let i=0;i<4;i++)block(.04,.24,.02,[1.1,.75,.3],mul(X,T((i-1.5)*w*.27,.06,d/2)));
+ roof(w*1.22,.2,d*1.5,'#2f6b45',mul(X,T(0,.29,0)));roof(w*1.1,.23,d*1.2,'#d2622c',mul(X,T(0,.31,0)));roof(w*.7,.22,d*.95,'#e0732f',mul(X,T(0,.4,0)));for(const a of [-1,1])rod([a*w*.35,.6,0],[a*w*.42,.72,0],.014,[1.3,.95,.4],X)};
+const world=make(()=>{
+ for(let i=0;i<112;i++){const a=-1.36+i*.0245;if((a>-.2&&a<.24)||(a>.76&&a<.96))continue;block(.085,.014,.04,B,m(at(a,.02),T(0,.012,0)))}
+ /* Nonthaburi: Koh Kret pottery */
+ let X=mul(at(STOPS[0]+.02,-.13),Sc(.84));shade(1.15,X);cyl(.72,.14,'#6b4a33',X);const tc='#b9623a',td='#8e4526',tl='#d98d5c';
+ lathe([[0,.14],[.42,.14],[.72,.45],[.9,.85],[.86,1.2],[.6,1.52],[.44,1.64],[.45,1.74],[.66,1.92],[.6,1.95],[.38,1.76],[0,1.7]],tc,X,28,true);
+ ring(.895,.045,td,mul(X,T(0,.95,0)));ring(.8,.03,td,mul(X,T(0,1.27,0)));ring(.72,.025,td,mul(X,T(0,.47,0)));
+ for(let i=0;i<18;i++){const Y=m(X,Ry(i/9*PI),T(.875,1.11,0));ball(.05,tl,Y);if(i%2)ball(.03,td,mul(Y,T(-.03,.13,0)))}
+ for(const [a,b,k,c] of [[-.12,-.02,.36,tl],[.15,-.05,.44,'#a65431'],[.23,-.13,.32,tc]]){const Y=mul(at(STOPS[0]+a,b),Sc(k));shade(1,Y);lathe([[0,0],[.5,0],[.85,.5],[.8,1],[.42,1.4],[.58,1.65],[.5,1.67],[.3,1.4],[0,1.35]],c,Y,22,true);ring(.83,.05,td,mul(Y,T(0,.75,0)))}
+ /* Bangkok: Wat Arun, lit gold as at dusk */
+ X=mul(at(STOPS[1],-.21),Sc(.94));
+ block(3.5,.07,3.0,'#cfc4ae',X);block(3.3,.07,2.8,'#e9dfc9',mul(X,T(0,.07,0)));let Y=mul(X,T(0,.14,0));
+ pile([[0,1.12],[.3,1.04],[.62,.86],[.95,.7],[1.3,.55],[1.5,.47]],Y,13);
+ pile([[1.5,.4],[1.72,.35],[1.95,.32]],Y,4);pile([[1.95,.345],[2.35,.31],[2.55,.27]],Y,5);
+ for(let s=0;s<4;s++){const Z=mul(Y,Ry(s*PI/2));/* niches with gables, then the steep stairs */
+  block(.24,.42,.1,gold(0,1),mul(Z,T(0,1.93,.3)));block(.13,.3,.03,[.28,.13,.05],mul(Z,T(0,1.95,.36)));roof(.3,.2,.12,gold(0,.95),m(Z,T(0,2.35,.3)));rod([0,2.5,.3],[0,2.68,.3],.014,gold(2,1.2),Z);
+  for(let i=0;i<22;i++){const y=i*1.46/22,w=1.2-.72*(i/22)**.82;block(.25,.07,.13,gold(i%2?1:0,.95),mul(Z,T(0,y,w)))}
+  for(const a of [-1,1])for(let i=0;i<8;i++){const y=i*1.46/8,w=1.19-.72*(i/8)**.82;block(.05,.2,.14,gold(2,.9),mul(Z,T(a*.155,y,w)))}
+  /* rows of small figures holding up the terraces */
+  for(const [y,w,n] of [[.31,1.03,9],[.64,.85,7],[.98,.69,5]])for(let i=0;i<n;i++){const x=(i-(n-1)/2)*w*1.5/n;if(abs(x)>.2)block(.05,.11,.05,gold(3,1),mul(Z,T(x,y,(abs(x)<w*.42?w:w*.88)+.02)))}}
+ /* the rounded, ribbed tower */
+ pile([[2.55,.2],[2.75,.225],[3.05,.215],[3.3,.185],[3.48,.135],[3.58,.07]],Y,11);trident(mul(Y,T(0,3.56,0)),1.05);
+ for(const a of [-1,1])for(const b of [-1,1]){const Z=mul(Y,T(a*1.42,0,b*1.12));pile([[0,.33],[.25,.27],[.5,.19],[.7,.145]],Z,7);pile([[.7,.16],[.88,.14]],Z,2);pile([[.88,.1],[1.05,.112],[1.3,.095],[1.45,.06],[1.52,.03]],Z,7);trident(mul(Z,T(0,1.5,0)),.62)}
+ for(const s of [0,1,2,3]){const Z=m(Y,Ry(s*PI/2),T(0,0,s%2?1.36:1.3));if(s){block(.34,.36,.24,gold(1,1),Z);roof(.42,.2,.3,'#d2622c',mul(Z,T(0,.36,0)))}}
+ hall(m(at(STOPS[1]-.105,-.035),Sc(.72)),.8,.42);hall(m(at(STOPS[1]+.105,-.035),Sc(.72)),.8,.42);
+ for(const [a,b,k] of [[-.27,-.12,.62],[-.235,-.06,.42],[.27,-.17,.6],[-.3,-.24,.7],[.235,-.05,.4]])tree(STOPS[1]+a,b,k,a>0?'#3d6b34':'#345f30');
+ palm(STOPS[1]-.2,.0,.55);palm(STOPS[1]+.2,-.01,.6);palm(STOPS[0]-.15,-.2,.9);palm(STOPS[0]-.2,-.05,.7);palm(STOPS[0]+.3,-.2,.9);
+ /* Wexford: Hook Lighthouse */
+ X=mul(at(STOPS[2],-.17),Sc(.95));shade(1.2,X);const lw='#f4f1ea',lk='#23252b';
+ let y=0;for(const [r,q,h,c] of [[.86,.84,.42,lw],[.84,.82,.34,lk],[.82,.8,.36,lw],[.8,.78,.34,lk],[.78,.77,.2,lw],[.86,.86,.09,'#c9c4b8'],[.5,.49,.42,lw],[.49,.48,.05,'#8b8d90'],[.48,.47,.2,lw],[.6,.6,.07,'#c9c4b8']]){cyl(r,h,c,mul(X,T(0,y,0)),q,28);y+=h}
+ cyl(.27,.34,[1.3,1.15,.7],mul(X,T(0,y,0)));for(let i=0;i<8;i++){const c=cos(i*PI/4),s=sin(i*PI/4);rod([.28*c,y,.28*s],[.28*c,y+.34,.28*s],.016,'#3a3d44',X);rod([.57*c,y,.57*s],[.57*c,y+.16,.57*s],.012,'#3a3d44',X)}ring(.57,.012,'#3a3d44',mul(X,T(0,y+.16,0)));
+ lathe([[0,0],[.36,0],[.3,.14],[.14,.26],[0,.3]],'#a8322d',mul(X,T(0,y+.34,0)),20,true);ball(.05,'#d8d2c4',mul(X,T(0,y+.68,0)));
+ block(.22,.4,.05,'#a8322d',mul(X,T(0,0,.84)));block(.12,.17,.05,lk,mul(X,T(0,1.6,.73)));
+ for(const [a,b,k] of [[.2,-.1,.85],[.13,-.24,.7]]){const Y=mul(at(STOPS[2]+a,b),Sc(k));block(.8,.4,.5,lw,Y);roof(.9,.3,.62,'#5b6068',mul(Y,T(0,.4,0)));block(.12,.24,.04,'#a8322d',mul(Y,T(0,0,.25)));for(const x of [-.25,.25])block(.12,.12,.04,'#30435a',mul(Y,T(x,.17,.25)));block(.1,.28,.1,'#8a5a48',mul(Y,T(.28,.48,0)))}
+ /* Utrecht: Dom Tower, canal houses, a bike */
+ X=mul(at(STOPS[3],-.18),Sc(.93));shade(.95,X);const br='#a9805c',b2='#b68d67',st='#ddd0b4',wd='#3b3540';
+ block(1.02,1.2,1.02,br,X);block(1.12,.09,1.12,st,mul(X,T(0,1.2,0)));block(.86,.95,.86,b2,mul(X,T(0,1.29,0)));block(.96,.08,.96,st,mul(X,T(0,2.24,0)));
+ for(const a of [-1,1])for(const b of [-1,1]){for(const [w,q,h] of [[.51,0,1.2],[.43,1.29,.95]])block(.13,h,.13,st,mul(X,T(a*w,q,b*w)));block(.1,.34,.1,st,mul(X,T(a*.4,2.32,b*.4)),.15)}
+ Y=mul(X,Ry(PI/8));lathe([[.36,2.32],[.34,3.02]],st,Y,8);lathe([[0,3.02],[.42,3.02],[.42,3.08],[0,3.08]],'#efe6d0',Y,8);lathe([[.34,3.08],[.16,3.3],[.1,3.5],[0,3.66]],'#5d6872',Y,8);rod([0,3.6,0],[0,3.9,0],.018,[1.2,.95,.45],X);ball(.04,[1.3,1.05,.5],mul(X,T(0,3.9,0)));
+ for(let s=0;s<4;s++){const Z=mul(X,Ry(s*PI/2));for(const x of [-.22,0,.22]){block(.12,.55,.04,wd,mul(Z,T(x,1.45,.43)));ball(.06,wd,mul(Z,T(x,2.0,.43)));block(.02,.6,.07,st,mul(Z,T(x+.09,1.42,.43)))}for(const x of [-.24,.24])block(.12,.42,.04,wd,mul(Z,T(x,.68,.51)))}
+ for(let s=0;s<8;s++)block(.13,.52,.03,wd,m(X,Ry(s*PI/4),T(0,2.4,.318)));
+ block(.36,.42,.05,wd,mul(X,T(0,0,.51)));cyl(.18,.05,wd,m(X,T(0,.42,.51),Rx(PI/2)));
+ for(const [a,b,c,h,rf] of [[.115,-.12,'#8f4a36',.92,1],[.185,-.12,'#e6dcc6',.8,1],[.255,-.13,'#6f4a3c',.98,1],[.15,-.24,'#c08a5a',1.0,1],[.225,-.25,'#9b5a40',.95,1]]){const Y=mul(at(STOPS[3]+a,b),Sc(.82));block(.56,h,.6,c,Y);block(.6,.03,.64,'#efe9dc',mul(Y,T(0,h,0)));for(let i=0;i<3;i++)block(.44-i*.14,.12,.1,c,mul(Y,T(0,h+i*.12,.25)));m(Y);block(.56,.34,.5,'#b5522f',mul(Y,T(0,h,-.05)),0,1);
+  for(const x of [-.15,.15])for(const q of [.42,.7]){block(.15,.2,.03,'#efe9dc',mul(Y,T(x,h*q-.01,.295)));block(.11,.16,.04,'#2f3c4a',mul(Y,T(x,h*q+.01,.297)))}block(.15,.27,.03,'#2f5a48',mul(Y,T(0,0,.3)))}
+ {const Y=m(at(STOPS[3]-.115,.03),T(0,.2,0)),w=[-.24,0,0],e=[.24,0,0],s=[-.08,.24,0],h=[.17,.27,0],q=[-.02,0,0],c='#d8432f';
+  for(const p of [w,e])ring(.17,.02,'#1d1f24',m(Y,T(...p),Rx(PI/2)),18);for(const [a,b] of [[w,q],[w,s],[q,s],[q,h],[s,h],[h,e]])rod(a,b,.018,c,Y);rod([.17,.27,0],[.15,.38,0],.018,c,Y);rod([.15,.38,-.09],[.15,.38,.09],.016,'#1d1f24',Y);block(.14,.04,.08,'#1d1f24',mul(Y,T(-.09,.26,0)))}
+ /* rounded green hills behind Wexford and beside the pottery */
+ for(const [a,b,k,c] of [[.71,-.2,.62,'#5f9a52'],[.63,-.27,.85,'#6fab5c'],[.34,-.25,.6,'#6fab5c'],[-.86,-.26,.75,'#7aa552'],[-.95,-.2,.5,'#8bb35c']])ball(k,c,m(at(a,b,-.1)),.75);
+ const g1='#3f6d35',g2='#557f3d',g3='#2f5a35';
+ for(const [a,b,k,c] of [[-1.44,-.2,.6,g2],[-1.02,.12,.42,g2],[-.99,-.07,.5,g1],[-.74,.2,.4,g2],[-.33,.24,.42,g1],[.33,.12,.42,g3],[.68,.1,.45,g2],[.7,-.08,.5,g3],[.42,.2,.38,g2],[1.03,-.12,.5,g2],[1.06,.05,.36,g1],[1.52,-.1,.55,g1],[1.47,.1,.4,g2],[1.12,-.24,.6,g3]])tree(a,b,k,c);
+ for(let i=0;i<48;i++){const row=i%4;ball(.045,['#e8432f','#ffd34d','#ff8fb0','#f7f2e6'][row],mul(at(1.14+Math.floor(i/4)*.028,.1+row*.032),T(0,.08,0)),1.3)}
+});
+/* the Chao Phraya in front of the temple */
+const river=make(()=>{const k=[0,0,0],n=40,q=(i,s)=>{const f=i/n*2-1,a=STOPS[1]+f*.4,c=.135+.02*sin(f*5),w=.052*(1-f**6)+.004,t=c+s*w;const X=at(a,t,.045);return{p:[X[12],X[13],X[14]],n:[X[4],X[5],X[6]],c:[f*.4*R,s,0]}};
+ for(let i=0;i<n;i++)for(const [x,s] of [[0,-1],[1,-1],[1,1],[0,-1],[1,1],[0,1]]){const o=q(i+x,s);v(o.p,o.n,o.c,I)}});
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navItems.forEach(n => n.classList.remove('active'));
-        const match = document.querySelector(`.nav-item[data-section="${e.target.id}"]`);
-        if (match) match.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
+/* ---- moving parts ---- */
+const HAIR='#1d1618',SKIN='#d9a47e',JACKET='#ee5f4c',SLEEVE='#ffe9b8',HAT='#f2b632',PACK='#2f7f86',JEANS='#3c5078';   /* change his looks here */
+const body=make(()=>{
+ lathe([[0,.27],[.165,.27],[.172,.31],[.172,.33]],SLEEVE,I,20);lathe([[.172,.33],[.18,.42],[.165,.55],[.12,.64],[.06,.67],[0,.67]],JACKET,I,20,true);
+ rod([.178,.3,0],[.15,.6,0],.012,SLEEVE,I);for(const y of [.38,.47])ball(.014,HAT,T(.186-(y-.38)*.1,y,.03));
+ block(.02,.085,.09,PACK,m(T(.166,.36,.09),Ry(-.5)));block(.02,.07,.08,HAT,m(T(.15,.45,-.1),Ry(.6)));
+ ring(.105,.026,'#2c2a33',m(T(.015,.665,0),Rz(-.25)),20);for(const z of [-1,1])cyl(.045,.05,HAT,m(T(.1,.635,z*.075),Rx(PI/2)));
+ block(.15,.32,.26,PACK,T(-.225,.3,0),.88);block(.05,.14,.18,'#256a70',T(-.315,.33,0),.9);rod([-.22,.665,-.17],[-.22,.665,.17],.055,SLEEVE,I);for(const z of [-.1,.1]){rod([-.22,.665,z-.012],[-.22,.665,z+.012],.06,JACKET,I);rod([-.16,.6,z],[.09,.615,z],.016,'#256a70',I);rod([.09,.615,z],[.165,.42,z*1.1],.016,'#256a70',I)}});
+const head=make(()=>{ball(.205,SKIN,T(.01,.19,0),.95);for(const z of [-1,1]){ball(.045,SKIN,T(-.005,.17,z*.2));ball(.026,HAIR,T(.193,.2,z*.075),1.25);ball(.008,'#ffffff',T(.216,.214,z*.07));ball(.03,'#f08a78',T(.172,.135,z*.115),.7);rod([.205,.262,z*.05],[.198,.268,z*.105],.009,HAIR,I)}
+ ball(.024,'#cf9670',T(.215,.165,0));for(let i=0;i<6;i++){const f=a=>[.2-.012*a*a,.1+.012*a*a,a*.021];rod(f(i-3),f(i-2),.008,'#7a2f2a',I)}
+ ball(.212,HAIR,m(T(-.035,.2,0),Rz(PI*.36)),1,PI*.38);for(const [x,y,z,k] of [[.165,.305,.07,.05],[.175,.315,0,.055],[.16,.3,-.08,.05],[.1,.27,.17,.05],[.1,.27,-.17,.05]])ball(k,HAIR,T(x,y,z),.9);
+ const H=m(T(-.02,.27,0),Rz(.2));ball(.218,HAT,H,.95,PI/2);ring(.205,.036,'#fff3cf',mul(H,T(0,.01,0)));for(let i=0;i<12;i++)rod([.216*cos(i*PI/6),.04,.216*sin(i*PI/6)],[.1*cos(i*PI/6),.19,.1*sin(i*PI/6)],.012,'#dd9f1f',H);ball(.062,'#fff3cf',mul(H,T(0,.235,0)))});
+const leg=make(()=>{rod([0,0,0],[0,-.2,0],.068,JEANS,I);cyl(.076,.035,'#5a72a0',T(0,-.215,0));block(.2,.03,.11,JACKET,T(.03,-.275,0));block(.19,.055,.1,'#ffffff',T(.03,-.245,0),.8)});
+const arm=make(()=>{ball(.052,SLEEVE,I);rod([0,0,0],[.02,-.2,0],.046,SLEEVE,I);cyl(.052,.035,JACKET,T(.02,-.225,0));ball(.047,SKIN,T(.022,-.25,0))});
+const bird=make(()=>{const b='#4fa3d8';ball(.085,b,I,.95);ball(.06,'#fff3cf',T(.035,-.02,0),.95);ball(.062,b,T(.055,.075,0));for(const z of [-1,1])ball(.012,HAIR,T(.1,.09,z*.032));const n=m(T(.108,.07,0),Rz(-PI/2));cyl(.02,.05,'#ff9a3d',n,0,8);block(.1,.02,.05,'#2f7fb0',m(T(-.11,.01,0),Rz(.35)),.8)}),wing=make(()=>{for(let i=0;i<3;i++)ball(.05-i*.01,'#2f7fb0',T(-.01*i,0,.03+i*.035),.35)});
+const boat=make(()=>{const w='#7a4a2c';block(1.15,.16,.3,w,m(T(0,.16,0),Rx(PI)),.8,.6);block(1.15,.04,.32,'#c98d52',T(0,.15,0));for(const x of [-.25,.25])for(const z of [-.11,.11])rod([x,.18,z],[x,.45,z],.014,'#e9dfc9',I);block(.68,.05,.34,'#2f7fae',T(0,.45,0),.9);rod([-.55,.18,0],[-.95,.05,0],.018,'#c9c4b8',I);rod([.52,.16,0],[.72,.4,0],.03,w,I);ball(.05,[1.2,.5,.6],T(.68,.36,0))});
+const plane=make(()=>{const X=Rz(-PI/2),c='#d8432f';lathe([[0,-.62],[.07,-.5],[.12,-.2],[.12,.3],[.08,.5],[0,.58]],'#ffffff',X,14,true);block(.24,.03,1.25,'#dfe4ea',T(-.02,-.02,0),.6,1);block(.14,.025,.46,'#dfe4ea',T(-.52,.03,0),.6,1);block(.2,.26,.03,c,T(-.52,.04,0),.5,1);for(let i=0;i<5;i++)for(const z of [-1,1])ball(.018,'#30435a',T(.3-i*.11,.04,z*.112))});
+const cloud=make(()=>{for(const [x,y,r] of [[0,0,.42],[.45,-.07,.31],[-.45,-.08,.3],[.17,.2,.31],[-.2,.14,.24],[.8,-.13,.19],[-.78,-.14,.17]])ball(r,'#fff6ee',T(x,y,0),.78)});
+const stars=[0,1].map(g=>make(()=>{let q=g*77+5;const n=()=>(q=(q*16807)%2147483647)/2147483647;q=q*9301+49297;for(let i=0;i<75;i++){const x=n()*54-27,y=n()*20,z=0,w=.028+n()*.035,k=rgb(n()>.3?'#ffe9b8':'#ffc4b4');for(let s=0;s<6;s++){const a=s*PI/3,b=a+PI/3;v([x,y,z],[0,0,1],k,I);v([x+w*cos(a),y+w*sin(a),z],[0,0,1],k,I);v([x+w*cos(b),y+w*sin(b),z],[0,0,1],k,I)}}}));
+const SKY=[[10.9,1],[9.2,.72],[11.5,.8],[8.3,.95],[10.3,.66],[9.6,.9]];
+const beam=make(()=>lathe([[.05,0],[.42,2.9]],B,Rz(-PI/2),18,true));
 
-  sections.forEach(s => io.observe(s));
-
-  // Skill bar animation
-  const barIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.skill-fill').forEach(fill => {
-          fill.style.width = fill.dataset.pct + '%';
-        });
-        barIO.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  document.querySelectorAll('.skill-group').forEach(g => barIO.observe(g));
+/* ---- drawing ---- */
+const VS='attribute vec3 p,n,c;uniform mat4 M,Q;varying highp vec3 N,K,W,O;void main(){vec4 w=M*vec4(p,1.);W=w.xyz;O=p;N=mat3(M)*n;K=c;gl_Position=Q*w;}';
+const HEAD='precision highp float;varying highp vec3 N,K,W,O;uniform vec3 E;uniform float A;const vec3 SUN=vec3(-.439,.690,.576);\n';
+const NOISE=`float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return n3(p)*.5+n3(p*2.03)*.27+n3(p*4.1)*.15+n3(p*8.3)*.08;}\n`;
+const FS=HEAD+`void main(){vec3 n=normalize(N),v=normalize(E-W);float d=max(dot(n,SUN),0.),s=n.y*.5+.5;
+ vec3 l=mix(vec3(.36,.36,.44),vec3(.56,.58,.64),s)+vec3(.62,.56,.46)*d;float r=pow(1.-max(dot(n,v),0.),3.)*.10;
+ gl_FragColor=vec4((A<1.?K:K*l+r)*A,A);}`;
+const FE=HEAD+NOISE+`uniform float t;
+void main(){vec3 o=normalize(O),n=normalize(N),v=normalize(E-W);float a=atan(o.x,o.y),z=asin(clamp(o.z,-1.,1.)),w=(n3(o*5.)-.5)*.17+(n3(o*13.)-.5)*.05;
+ float th=.31-length(vec2(a-clamp(a,-1.27,-.5),z*.92)),ir=.27-length(vec2(a-.5,z*.95)),nl=.29-length(vec2(a-1.27,z*.9));
+ float is=(n3(o*2.3+4.)-.74)*.9-smoothstep(.62,.3,abs(z))*.5;float f=max(max(th,ir),max(nl,is))+w*step(-.5,max(max(th,ir),max(nl,is)));
+ float k=.004,land=smoothstep(-k,k,f),grass=smoothstep(.022-k,.022+k,f),wv=sin(f*150.+t*.8);
+ vec3 sea=mix(vec3(.15,.42,.62),vec3(.24,.57,.74),smoothstep(-.055-k,-.055+k,f));sea=mix(sea,vec3(.45,.75,.85),smoothstep(-.02-k,-.02+k,f));
+ vec3 g=is>max(th,max(ir,nl))?vec3(.50,.71,.36):ir>th&&ir>nl?vec3(.33,.66,.36):nl>th&&nl>is?vec3(.55,.75,.38):vec3(.56,.72,.33);g*=1.-.09*step(.55,n3(o*9.+2.));
+ vec3 c=mix(sea,mix(vec3(.97,.86,.62),g,grass),land);float d=max(dot(n,SUN),0.);c*=.66+.44*d;
+ float fr=pow(1.-max(dot(n,v),0.),3.);c=mix(c,vec3(.72,.88,.98),fr*.4);gl_FragColor=vec4(c,1.);}`;
+const FR=HEAD+NOISE+`uniform float t;void main(){vec3 v=normalize(E-W),n=normalize(N);float x=K.x,e=smoothstep(1.,.86,abs(K.y)+(n3(O*5.)-.5)*.12);
+ float r=n3(vec3(x*7.,K.y*9.-t*.7,t*.5));vec3 c=mix(vec3(.17,.46,.65),vec3(.24,.57,.74),r);
+ float g=smoothstep(1.5,.0,abs(x))*smoothstep(.35,.95,n3(vec3(x*9.,K.y*3.+t*.5,t*.35)));c+=vec3(1.,.62,.18)*g*.5;gl_FragColor=vec4(c,1.)*e;}`;
+const FH=HEAD+`void main(){vec3 d=normalize(W-E);float b=length(cross(E,d));float a=b<7.?0.:exp(-(b-7.)*3.2)*.42;a*=smoothstep(10.4,8.4,b);gl_FragColor=vec4(vec3(.60,.78,.95)*a,a*.6);}`;
+const prog=fs=>{const pr=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
+ ['p','n','c'].forEach((k,i)=>gl.bindAttribLocation(pr,i,k));gl.linkProgram(pr);return{pr,u:Object.fromEntries(['M','Q','E','A','t'].map(k=>[k,gl.getUniformLocation(pr,k)]))}};
+const main=prog(FS),earth=prog(FE),water=prog(FR),glow=prog(FH);let cur=main;
+gl.enable(gl.DEPTH_TEST);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
+const use=(o,VP,eye,t)=>{cur=o;gl.useProgram(o.pr);gl.uniformMatrix4fv(o.u.Q,false,VP);gl.uniform3f(o.u.E,...eye);gl.uniform1f(o.u.A,1);if(o.u.t)gl.uniform1f(o.u.t,t)};
+const put=(o,X)=>{gl.bindBuffer(gl.ARRAY_BUFFER,o.b);for(let i=0;i<3;i++)gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12);gl.uniformMatrix4fv(cur.u.M,false,X);gl.drawArrays(gl.TRIANGLES,0,o.n)};
+const lamp=mul(at(STOPS[2],-.17),T(0,2.53,0)),LO=-1.4,HI=1.4,SEA=[[-.25,.25],[.74,.985]],TOP=[2.35,4.15,3.55,4.25];
+const signs=[...document.querySelectorAll('#signs b')],bar=document.getElementById('bar');
+let sharp=2,slow=0,frames=0,idle=0,rot=-1.7,goal=STOPS[0],face=1,turn=0,stride=0,zoom=calm?1:0,on=false,raf=0,last=0,wait=0,tour=!calm,shown=-1;
+const paint=t=>{const w=cv.clientWidth,h=cv.clientHeight,d=min(devicePixelRatio||1,sharp);if(!w)return;
+ 
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const z=1-(1-zoom)**3,as=w/h,fit=max(1,.86/as),eye=[0,10.6*z+5*(1-z),(13.7+21*(1-z))*fit],aim=[0,7.75*z,0],f=1/Math.tan(.297),a=Math.atan2(eye[1]-aim[1],eye[2]);
+ const len=sqrt((eye[1]-aim[1])**2+eye[2]**2),near=2,far=90;
+ const VP=m([f/as,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0],T(0,0,-len),Rx(a),T(0,-aim[1],0)),G=Rz(rot);
+ gl.enable(gl.BLEND);gl.depthMask(false);use(main,VP,eye,t);stars.forEach((o,i)=>{gl.uniform1f(main.u.A,.72+.22*sin(t*.9+i*2.4));put(o,T(-rot*.5,0,-9))});
+ use(glow,VP,eye,t);put(halo,Rx(-a));gl.depthMask(true);gl.disable(gl.BLEND);
+ use(earth,VP,eye,t);put(ground,G);
+ gl.enable(gl.BLEND);use(water,VP,eye,t);put(river,G);gl.disable(gl.BLEND);
+ use(main,VP,eye,t);put(world,G);
+ put(boat,m(G,at(STOPS[1]+.04+sin(t*.25)*.17,.135,.0+sin(t*1.8)*.015),Rz(sin(t*1.3)*.04),Sc(.62)));
+ const half=(eye[2]+3.5)*.306*as+1.5,lane=2*half/SKY.length;
+ SKY.forEach(([y,k],i)=>{const x=i*lane+t*.11*(.8+k*.4)-rot*1.1;put(cloud,m(T(((x%(2*half))+2*half)%(2*half)-half,y,-3.5),Sc(k*1.15)))});
+ const g=min(1,turn),hop=abs(sin(stride))*.05*g,breathe=sin(t*2.2)*.008*(1-g),yaw=(1-face)*PI/2*g-PI*.40*(1-g)-.35*g*face,sw=sin(stride)*.75*g;
+ const here=rot-.225,sea=SEA.find(([a,b])=>here>a&&here<b),wave=(1-g)*max(0,sin(min(PI,max(0,(idle-.3)*1.35))));let perch;
+ if(sea){const k=(here-sea[0])/(sea[1]-sea[0]),X=m(at(-.225,.03,.25+sin(k*PI)*(sea[1]-sea[0])*2.6),Ry(face<0?PI:0),Rz(cos(k*PI)*.35*(face<0?-1:1)),Sc(1.15));
+  put(plane,X);put(head,m(X,T(.12,.07,0),Ry(-.5),Sc(.72)));perch=m(X,T(-.55,.55+sin(t*3)*.05,.25))}
+ else{const X=m(at(-.225,.03,.02+hop),Ry(yaw),Sc(1.18));put(body,m(X,T(0,breathe,0),Rz(-.07*g)));
+  put(head,m(X,T(.01+.05*g,.655+breathe*1.6,0),Rz(sin(stride*2)*.03*g),Ry(sin(t*.7)*.22*(1-g)),Rx(wave*.12)));
+  for(const e of [-1,1]){put(leg,m(X,T(0,.3,e*.08),Rz(e*sw)));put(arm,m(X,T(0,.585,e*.185),e>0?Rx(-.22-wave*(2.35+sin(t*11)*.22)):Rx(.22),Rz(-e*sw*.9)))}
+  const f=min(1,g*1.6);perch=m(X,T(-.02*(1-f)+.62*f,1.30+(.12+sin(t*3)*.06)*f+breathe*1.6,.1*f))}
+ {const fl=sea?1:min(1,g*1.6),hopb=fl?0:abs(sin(t*2.6))*.03*(sin(t*.8)>.4?1:0),B1=m(perch,T(0,hopb,0),Sc(.95));put(bird,B1);for(const e of [-1,1])put(wing,m(B1,T(0,.02,e*.06),e<0?Ry(PI):I,Rx(fl>.1?-.2+sin(t*24)*.9:.95)))}
+ gl.enable(gl.BLEND);gl.uniform1f(main.u.A,.2);gl.depthMask(false);put(beam,m(G,lamp,Ry(t*.8)));gl.depthMask(true);
+ /* the dates float above their landmarks */
+ signs.forEach((e,i)=>{const q=m(VP,G,at(STOPS[i],-.15,TOP[i])),k=q[15],off=gap(rot,STOPS[i]);e.style.transform=`translate(${(q[12]/k*.5+.5)*w}px,${max(30,(.5-q[13]/k*.5)*h)}px) translate(-50%,-50%) scale(${1-min(.35,off*.4)})`;e.style.opacity=max(0,1-max(0,off-.5)*1.6)});
+ let i=0;while(i<2&&rot>STOPS[i+1])i++;bar.style.transform=`scaleX(${max(0,min(1,(i+(rot-STOPS[i])/(STOPS[i+1]-STOPS[i]))/3))})`};
+const near=()=>{let k=0;STOPS.forEach((s,i)=>{if(gap(rot,s)<gap(rot,STOPS[k]))k=i});if(k!==shown){shown=k;btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}};
+const tick=now=>{raf=0;const real=(now-last)/1000||.016,dt=min(.1,real);last=now;
+ if(++frames>20&&real<.5){slow=slow*.95+real*.05;if(slow>.024&&sharp>1){sharp=max(1,sharp-.5);slow=.016;frames=0}}
+ if(zoom<1)zoom=min(1,zoom+dt/1.8);
+ const gapTo=goal-rot,step=max(-.42*dt,min(.42*dt,gapTo*min(1,dt*3)));rot+=step;stride+=abs(step)*13;
+ const going=abs(step)/dt;idle=going>.03?0:idle+dt;turn+=((going>.03?1:0)-turn)*min(1,dt*8);if(going>.03)face+=((step>0?1:-1)-face)*min(1,dt*9);
+ if(tour&&going<.02&&zoom===1){wait+=dt;if(wait>2.4){wait=0;const n=STOPS.indexOf(goal)+1;if(n<STOPS.length)goal=STOPS[n];else tour=false}}
+ near();paint(now/1000);if(on)raf=requestAnimationFrame(tick)};
+const kick=()=>{if(calm){rot=goal;near();paint(3)}else if(on&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const walk=g=>{tour=false;goal=max(LO,min(HI,g));kick()};
+btns.forEach((b,i)=>b.onclick=()=>walk(STOPS[i]));
+let px=null;
+cv.addEventListener('pointerdown',e=>{px=e.clientX;cv.setPointerCapture(e.pointerId);cv.classList.add('hold')});
+cv.addEventListener('pointermove',e=>{if(px===null)return;const dx=e.clientX-px;if(abs(dx)<1)return;px=e.clientX;walk(goal-dx*.0045)});
+for(const k of ['pointerup','pointercancel'])cv.addEventListener(k,()=>{px=null;cv.classList.remove('hold')});
+cv.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();walk(goal+s*.2)}});
+const io=new IntersectionObserver(es=>{on=es[es.length-1].isIntersecting;kick()});io.observe(cv);
+const gro=new ResizeObserver(()=>{if(cv.clientWidth&&!raf)calm?kick():paint(performance.now()/1000)});gro.observe(cv);
+}}
 </script>
 </body>
 </html>
